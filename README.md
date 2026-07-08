@@ -9,6 +9,10 @@ firmware changes required.
 
 Built for the moment you think *"…where did I put `[` again?"*
 
+> LayerHUD started as a personal tool for my own Corne v4 and is shared
+> as-is, in the hope it's useful. Expect rough edges outside the setups
+> listed under [Known limitations](#known-limitations).
+
 ## How it works
 
 - **Plug in a [Vial](https://get.vial.today/) keyboard** — the physical layout,
@@ -39,6 +43,36 @@ Built for the moment you think *"…where did I put `[` again?"*
   replugging.
 - The overlay dims after a few idle seconds on the base layer and wakes on any
   key press or layer change.
+
+## Install
+
+Grab the latest build from [Releases](../../releases) (macOS `.dmg`, Windows
+`.msi`).
+
+> **macOS:** builds are not code-signed yet, so Gatekeeper will block the
+> first launch. Right-click the app → **Open** → **Open**, or run
+> `xattr -dr com.apple.quarantine /Applications/LayerHUD.app`.
+>
+> **Windows:** SmartScreen may show "Windows protected your PC" — choose
+> *More info* → *Run anyway*.
+
+LayerHUD makes **no network connections** and never stores your keystrokes;
+the switch matrix is read only to light up keys and infer the active layer —
+and reading it at all requires Vial's physical unlock, by design.
+
+## Known limitations
+
+- **Windows builds are untested** — the code is fully cross-platform and CI
+  builds both OSes, but only macOS has been verified on hardware so far.
+- **Plain-VIA (Remap) boards are untested on hardware** — the flow is
+  implemented, but has only been exercised against a Vial board.
+- Tri-layer following assumes QMK's default target layers (1 / 2 / 3). If
+  your firmware calls `set_tri_layer_layers()` with something else, the
+  adjust layer will display wrong.
+- Keyboards with non-zero layout options, encoders, or very large matrices
+  may render imperfectly — reports welcome.
+- Keyboard-specific custom keycodes show as generic `KB(n)` tags (their
+  names are not exposed over HID).
 
 ## Development
 
