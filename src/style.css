@@ -1,0 +1,60 @@
+:root {
+  --panel-alpha: 0.22;
+  --sans: "Avenir Next", "Segoe UI Variable Text", "Helvetica Neue", system-ui,
+    "Hiragino Kaku Gothic ProN", sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+/* Mode-dependent neutrals (depth, borders, halo) — shared by every theme. */
+:root[data-mode="dark"] {
+  color-scheme: dark;
+  --cap-shadow: rgba(0, 0, 0, 0.5);
+  --cap-inset-hi: rgba(255, 255, 255, 0.08);
+  --cap-inset-lo: rgba(0, 0, 0, 0.3);
+  --cap-border: rgba(255, 255, 255, 0.06);
+  --frame-border: rgba(255, 255, 255, 0.1);
+  --bar-border: rgba(255, 255, 255, 0.08);
+  --tab-border: rgba(255, 255, 255, 0.1);
+  --tab-hover-border: rgba(255, 255, 255, 0.2);
+  --text-halo: 0 1px 2px rgba(0, 0, 0, 0.55);
+  --on-accent: #14141c;
+}
+:root[data-mode="light"] {
+  color-scheme: light;
+  --cap-shadow: rgba(0, 0, 0, 0.2);
+  --cap-inset-hi: rgba(255, 255, 255, 0.9);
+  --cap-inset-lo: rgba(0, 0, 0, 0.08);
+  --cap-border: rgba(0, 0, 0, 0.1);
+  --frame-border: rgba(0, 0, 0, 0.12);
+  --bar-border: rgba(0, 0, 0, 0.08);
+  --tab-border: rgba(0, 0, 0, 0.12);
+  --tab-hover-border: rgba(0, 0, 0, 0.22);
+  --text-halo: 0 1px 2px rgba(255, 255, 255, 0.7);
+  --on-accent: #ffffff;
+}
+
+/* Theme palettes — surfaces + accent only; everything else derives via color-mix.
+   Values pulled from each project's spec (Catppuccin, Tokyo Night, Nord). */
+:root[data-skin="catppuccin-dark"]  { --panel-rgb: 30, 30, 46;    --cap-top: #313244; --cap-bot: #262738; --legend: #cdd6f4; --muted: #7f849c; --accent: #cba6f7; }
+:root[data-skin="catppuccin-light"] { --panel-rgb: 239, 241, 245; --cap-top: #ffffff; --cap-bot: #e6e9ef; --legend: #4c4f69; --muted: #8c8fa1; --accent: #8839ef; }
+:root[data-skin="tokyonight-dark"]  { --panel-rgb: 26, 27, 38;    --cap-top: #2a2e42; --cap-bot: #20222f; --legend: #c0caf5; --muted: #565f89; --accent: #7aa2f7; }
+:root[data-skin="tokyonight-light"] { --panel-rgb: 225, 226, 231; --cap-top: #ffffff; --cap-bot: #d7d9e1; --legend: #3760bf; --muted: #8990b3; --accent: #2e7de9; }
+:root[data-skin="nord-dark"]        { --panel-rgb: 46, 52, 64;    --cap-top: #3b4252; --cap-bot: #333a47; --legend: #eceff4; --muted: #7b8394; --accent: #88c0d0; }
+:root[data-skin="nord-light"]       { --panel-rgb: 236, 239, 244; --cap-top: #ffffff; --cap-bot: #e5e9f0; --legend: #2e3440; --muted: #7b8394; --accent: #5e81ac; }
+
+html,
+body,
+#app {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  /* Transparent so the Tauri window shows the desktop; only .overlay paints. */
+  background: transparent;
+  font-family: var(--sans);
+  color: var(--legend);
+  -webkit-user-select: none;
+  user-select: none;
+  overflow: hidden;
+}

@@ -1,0 +1,35 @@
+[package]
+name = "app"
+version = "0.1.0"
+description = "LayerHUD — a heads-up display for your keyboard layers"
+authors = ["subnocte"]
+license = "MIT"
+edition = "2021"
+rust-version = "1.77.2"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+# The HID diagnostic lives in examples/probe.rs (`cargo run --example probe`)
+# so it is neither built into releases nor bundled into the .app.
+
+[build-dependencies]
+tauri-build = { version = "2.6.3", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4"
+tauri = { version = "2.11.3", features = ["macos-private-api"] }
+tauri-plugin-log = "2"
+# Remember window position/size across launches.
+tauri-plugin-window-state = "2"
+# Raw HID access to the keyboard (VIA/Vial protocol lives on usage page 0xFF60).
+hidapi = "2"
+# Vial bakes its keyboard definition into firmware as an LZMA-compressed blob.
+# flate2 covers the gzip/zlib/deflate firmwares; lzma-rs covers Vial's default.
+flate2 = "1"
+lzma-rs = "0.3"
